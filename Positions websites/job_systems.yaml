@@ -1,0 +1,134 @@
+# Job systems that universities and research institutes use for their vacancy lists (Dec 2026).
+# find_institution_feeds.bat recognises them on an institution's job page and writes, per institution, the
+# reader settings into institution_feeds.yaml. The position scraper then reads every institution that has one.
+#
+# Per system:
+#   match:   regular expression for an address found on the job page (links, frames, scripts, forms) or the
+#            job page's own address. Named groups ((?P<sub>...)) are filled into params as {sub}.
+#            {host} = host of the matched address, {url} = the address itself, {page_host} = host of the job page.
+#   html:    regular expression for the job page's HTML (for systems that run on the institution's own domain)
+#   reader:  the adapter that reads it (as in sources.yaml); none = recognised, no reader yet
+#   params:  reader settings; placeholders as above
+#   check:   addresses tried in turn when the institution is found; the first that answers as a job list wins
+#            (only for systems whose list address cannot be read from the page)
+#   covered_by: a source in sources.yaml already reads every institution of this system
+#   own:     false = a board or portal that reposts ads (only used when the job page shows nothing else)
+#   new:     true = reader added later (tested offline; the live run is the first check)
+# Order matters: the first system that matches wins.
+
+systems:
+  - id: varbi
+    name: Varbi
+    match: '(?P<sub>[a-z0-9-]+)\.varbi\.com'
+    reader: rss
+    params: {feeds: ["https://{sub}.varbi.com/en/what:rssfeed/"]}
+
+  - id: jobbnorge
+    name: Jobbnorge
+    match: 'jobbnorge\.no'
+    covered_by: jobbnorge
+
+  - id: workday
+    name: Workday
+    match: '(?P<tenant>[a-z0-9-]+)\.(?P<dc>wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?(?P<site>[A-Za-z0-9_-]+)'
+    reader: workday
+    params: {host: "{tenant}.{dc}.myworkdayjobs.com", tenant: "{tenant}", site: "{site}"}
+    new: true
+
+  - id: oracle_orc
+    name: Oracle Recruiting Cloud
+    match: '(?P<pod>[a-z0-9]+)\.fa\.(?P<dc>[a-z0-9]+)\.oraclecloud\.com/hcmUI/CandidateExperience/[A-Za-z-]+/sites/(?P<site>[A-Za-z0-9_]+)'
+    reader: oracle_orc
+    params: {host: "{pod}.fa.{dc}.oraclecloud.com", site: "{site}"}
+    new: true
+
+  - id: successfactors
+    name: SAP SuccessFactors (career site)
+    html: 'rmkcdn\.successfactors\.com|jobs2web\.com'
+    reader: sitemap_jsonld
+    params: {sitemaps: ["https://{page_host}/sitemap.xml"], url_regex: "/job/", prefilter: true}
+
+  - id: successfactors_classic
+    name: SAP SuccessFactors (classic career page)
+    match: 'career\d*\.successfactors\.(eu|com)'
+    reader: none
+
+  - id: personio
+    name: Personio
+    match: '(?P<sub>[a-z0-9-]+)\.jobs\.personio\.(?P<tld>de|com)'
+    reader: xml_jobs
+    params:
+      feeds: ["https://{sub}.jobs.personio.{tld}/xml"]
+      record: position
+      fields: {title: name, id: id, city: office, posted: createdAt, site_type: employmentType|schedule,
+               description: jobDescriptions/jobDescription/value}
+      url_template: "https://{sub}.jobs.personio.{tld}/job/{id}"
+
+  - id: talentsoft
+    name: Talentsoft (Cegid)
+    match: '(?P<sub>[a-z0-9-]+)\.talent-soft\.com'
+    html: '/handlers/offerRss\.ashx|talentsoft|talent-soft'
+    reader: rss
+    params: {feeds: ["{check}"]}
+    check: ["https://{host}/handlers/offerRss.ashx?LCID=2057", "https://{host}/handlers/offerRss.ashx?LCID=1033",
+            "https://{host}/handlers/offerRss.ashx?LCID=1036"]
+    new: true
+
+  - id: prospective
+    name: Prospective (Swiss career centres)
+    match: 'ohws\.prospective\.ch/public/v\d/careercenter/(?P<cc>\d+)'
+    reader: jsonld_listing
+    params: {listing_urls: ["https://ohws.prospective.ch/public/v1/careercenter/{cc}/?lang=en"],
+             link_regex: '/public/v\d/(?:medium/\d+/)?jobs/[0-9a-fA-F-]{8,}', base_url: "https://ohws.prospective.ch",
+             keep_unopened: true}
+    new: true
+
+  - id: dvinci
+    name: d.vinci
+    match: '(?P<sub>[a-z0-9-]+)\.dvinci(?:-hr)?\.(?:com|de)'
+    reader: json_jobs
+    params: {url: "https://{sub}.dvinci-hr.com/jobPublication/list.json"}
+    new: true
+
+  # recognised, no reader yet (counted in the registry so the next readers are chosen by evidence)
+  - {id: hr_manager, name: HR-Manager (Danish state recruitment solution), match: 'hr-manager\.net', reader: none}
+  - {id: emply, name: Emply, match: 'emply\.(?:net|com|dk)', reader: none}
+  - {id: softgarden, name: softgarden, match: 'softgarden\.(?:io|de)', reader: none}
+  - {id: umantis, name: Haufe Umantis, match: 'umantis\.com', reader: none}
+  - {id: abacus, name: Abacus recruiting, match: 'abacuscity\.ch|abaservices|/abarecruiting', reader: none}
+  - {id: rexx, name: rexx systems, match: 'rexx-systems\.com|rexx-recruitment', reader: none}
+  - {id: smartrecruiters, name: SmartRecruiters, match: 'smartrecruiters\.com', reader: none}
+  - {id: teamtailor, name: Teamtailor, match: 'teamtailor\.com', reader: none}
+  - {id: recruitee, name: Recruitee, match: 'recruitee\.com', reader: none}
+  - {id: workable, name: Workable, match: 'workable\.com', reader: none}
+  - {id: greenhouse, name: Greenhouse, match: 'greenhouse\.io', reader: none}
+  - {id: lever, name: Lever, match: 'jobs\.lever\.co', reader: none}
+  - {id: corehr, name: CoreHR, match: 'corehr\.com', reader: none}
+  - {id: taleo, name: Oracle Taleo, match: 'taleo\.net', reader: none}
+  - {id: icims, name: iCIMS, match: 'icims\.com', reader: none}
+  - {id: talentlink, name: Lumesse TalentLink, match: '\.tal\.net', reader: none}
+  - {id: jobtrain, name: Jobtrain, match: 'jobtrain\.co\.uk', reader: none}
+  - {id: eploy, name: Eploy, match: 'eploy\.(?:net|co\.uk)', reader: none}
+  - {id: stonefish, name: Stonefish / WCN, match: 'stonefish|wcn\.co\.uk|webrecruit', reader: none}
+  - {id: cornerstone, name: Cornerstone, match: 'csod\.com', reader: none}
+  - {id: oracle_cloud_other, name: Oracle Cloud (other page), match: '\.fa\.[a-z0-9]+\.oraclecloud\.com', reader: none}
+  - {id: peoplexs, name: PeopleXS / AFAS, match: 'peoplexs\.com|afasinsite', reader: none}
+  - {id: hrworks, name: HRworks / Concludis, match: 'concludis\.de|hrworks\.de', reader: none}
+  - {id: jobbase, name: Jobbase / Prescreen, match: 'prescreen\.io|jobbase\.io', reader: none}
+  # boards and portals (own: false): used only when the job page shows nothing of its own
+  - {id: academictransfer, name: AcademicTransfer, match: 'academictransfer\.com', reader: none, own: false}
+  - {id: jobs_ac_uk, name: jobs.ac.uk, match: 'jobs\.ac\.uk', reader: none, own: false}
+  - {id: euraxess, name: EURAXESS, match: 'euraxess\.ec\.europa\.eu', reader: none, own: false}
+  - {id: interamt, name: Interamt, match: 'interamt\.de', reader: none, own: false}
+  - {id: jobteaser, name: JobTeaser, match: 'jobteaser\.com', reader: none, own: false}
+  - {id: jobindex, name: Jobindex, match: 'jobindex\.dk', reader: none, own: false}
+  - {id: academicpositions, name: Academic Positions, match: 'academicpositions\.(?:com|eu)', reader: none, own: false}
+
+# Networks whose institutes are read through one source already (by the "network" column of the
+# institution database). Their institutes are not visited again.
+covered_networks:
+  Helmholtz Association: helmholtz_jobs
+  Leibniz Association: leibniz_jobs
+  Max Planck Society: maxplanck_jobs
+  Fraunhofer-Gesellschaft: fraunhofer_jobs
+  CNRS: cnrs_emploi

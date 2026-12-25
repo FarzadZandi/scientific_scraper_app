@@ -1,0 +1,15 @@
+"""PhD position scraper for European job sites, driven by a field profile.
+
+Sites are listed in sources.yaml (one entry each, with the adapter that reads it).
+A profile (profiles/*.yaml) decides which ads are relevant and which warnings to show,
+so other people can reuse the scraper by writing their own profile.
+"""
+
+__version__ = "1.0.0"
+
+import sys as _sys
+from pathlib import Path as _Path
+
+_ROOT = str(_Path(__file__).resolve().parents[2])      # the project folder, for scraper_data (data folder, cache)
+if _ROOT not in _sys.path:
+    _sys.path.append(_ROOT)

@@ -1,0 +1,10 @@
+# Where Scientific Scraper keeps its data. Optional: without a storage.yaml the defaults below apply.
+# To change a setting, copy this file to storage.yaml (it stays on your PC, not on GitHub) and edit it.
+
+# auto = the _data folder inside the project: saved web answers (_data\cache), the language model
+# (_data\models) and the Python packages (_data\lib). Or a full folder path, for example D:\ScraperData
+data_dir: auto
+
+# Largest size of the saved web answers, in GB. When it is bigger, the oldest answers are removed first.
+# Answers younger than 3 days are always kept. clear_cache.bat removes them all.
+cache_max_gb: 3

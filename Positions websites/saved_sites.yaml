@@ -1,0 +1,58 @@
+# Job sites whose result pages the user saves in his own browser (Ctrl+S, "Webpage, Complete") into
+# saved_pages, because they cannot be read automatically (bot protection, robots.txt or terms).
+# The app reads those files only: it never opens these sites, never logs in, never automates a browser.
+#
+# Fields: id, name, domains (identify a saved page), open (the page the user opens), guide (shown in the app),
+#   markers (regex found only on this site's pages, for pages saved without their address),
+#   country (national sites), reader:
+#     euraxess  built-in reader of EURAXESS result pages and single offers
+#     jsonld    the page's schema.org JobPosting data (single ad pages, many career sites)
+#     css       CSS selectors under css: item, title, link, employer, country, city, deadline, type,
+#               link_regex (keep only ad links), base_url (for relative links)
+# A page from a site that is not listed is still read when it carries JobPosting data.
+
+sites:
+- id: euraxess
+  name: EURAXESS
+  domains: [euraxess.ec.europa.eu]
+  open: https://euraxess.ec.europa.eu/jobs/search
+  guide: >-
+    Open the link. On the left, under Researcher profile, tick First Stage Researcher (R1); add a keyword or a
+    country if you like. Save the result page (Ctrl+S, "Webpage, Complete") into the saved pages folder. Then
+    click page 2 at the bottom and save it too, and so on.
+  markers: 'id-Work-Locations|id-Researcher-Profile'
+  reader: euraxess
+
+- id: academicpositions
+  name: Academic Positions
+  domains: [academicpositions.com]
+  open: https://academicpositions.com/jobs/position/phd
+  guide: >-
+    Open the link (it lists PhD positions; filter by field or country if you like). If the site checks your
+    browser first, wait until the list shows. Save the page with Ctrl+S ("Webpage, Complete") into the saved pages folder, then page 2, and so on. The list shows 30 ads per page and
+    no deadline unless an ad closes soon; open the ad itself for its deadline.
+  markers: 'job-list-item[^>]*>|academicpositions\.com/ad/'
+  reader: academicpositions
+
+- id: academictransfer
+  name: AcademicTransfer
+  domains: [academictransfer.com]
+  open: https://www.academictransfer.com/en/jobs/?q=PhD
+  guide: >-
+    Open the link (all PhD ads). The page shows 10 ads: click "Load more results" at the bottom until you see
+    the ads you want (or all of them). Then save with Ctrl+S ("Webpage, Complete") into the saved pages folder.
+  markers: 'academictransfer\.com/(en|nl)/jobs/\d+/'
+  reader: links
+  link_regex: '/(en|nl)/jobs/\d+/'
+
+- id: inomics
+  name: INOMICS
+  domains: [inomics.com]
+  open: https://inomics.com/top/phd-candidate
+  guide: >-
+    Open the link (PhD positions in economics and related fields; all on one page). Wait until the ads show,
+    then save with Ctrl+S ("Webpage, Complete") into the saved pages folder. "HTML only" saves an empty list.
+  markers: 'inomics\.com/job/'
+  reader: links
+  link_regex: '/job/[-\w]+-\d+'
+  employer_pattern: '\| At \| (.+?) \| in \|'

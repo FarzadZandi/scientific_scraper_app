@@ -1,0 +1,27 @@
+# Setup.bat creates settings.yaml for your own settings.
+contact_email: ""
+request_delay_seconds: 2.0
+max_details_per_source: 60
+respect_robots_txt: true
+profile: profiles/my_field.yaml
+# Describe your field once: the keywords and translations saved by the professor finder ("Build my field")
+# are added to the profile on every run. false = use only the profile's own keywords.
+use_saved_field: true
+field_from: ../Professors/professors_config.yaml
+# europe uses the registry's European countries. all includes worldwide results.
+country_scope: europe
+# Results go to the Results folder at the project's top level.
+output_dir: '../Results/PhD positions'
+cache_dir: auto
+# Job pages of the largest universities and institutes (find_institution_feeds.bat writes the file).
+# false = do not read them; the sheet "Institution job pages" then stays out of the workbook.
+read_institutions: true
+institution_registry: institution_feeds.yaml
+institution_workers: 8
+# Every open doctoral ad is kept and ranked by its fit to your field (0-100): sheet "All open doctoral ads".
+# Sheet "Best matches": the ads with at least this fit.
+best_match_min: 25
+# How the fit is measured: auto (word statistics plus the language model when it is installed), words, model, both.
+fit_engine: auto
+# Job sites read at the same time (each site keeps its own delay and robots.txt).
+source_workers: 6

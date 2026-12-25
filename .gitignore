@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+cache/
+output/
+*.xlsx
+*.sqlite*
+*.zip
+*.zip.tmp
+.env
+/Professors/professors_config.yaml
+/Professors/known_contacts.csv
+/Positions websites/settings.yaml
+/Positions websites/profiles/*
+!/Positions websites/profiles/_template.yaml
+/tests/last_run.txt
+/_data/
+/storage.yaml
+/Results/
+
+# Owner-only files (publish helper, old project waiting for backup)
+/_owner/
+/_OLD*/

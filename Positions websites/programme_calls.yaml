@@ -1,0 +1,210 @@
+# Doctoral programmes and funded PhD calls of business schools (yearly calls, mostly open from autumn with deadlines
+# between January and March). Shown in the Excel sheet "Doctoral programme calls" as links: the tool never reads these
+# pages; check each one by hand. Found by a web search on 10 Dec 2026 for business and
+# management fields; deadline_seen is what the page said then.
+# You may add rows (institution, country, programme, url; field and deadline_seen are optional).
+# disciplines: the OpenAlex disciplines these pages are for. The sheet shows them only when the field saved on the
+# Professors page has one of them among its disciplines (a business field); other fields do not see them. A row may
+# give its own disciplines (for example disciplines: [Pharmaceutical Science]); disciplines: [] shows it for every field.
+field: business and management
+disciplines: ["Business, Management and Accounting"]
+found: web search, 10 Dec 2026
+calls:
+- institution: NEOMA Business School
+  country: France
+  programme: Responsible Agentic AI and Human–AI Collaboration; Business Models, Operations and Competition in AI Markets; Distrust Dynamics in
+    Digitally Mediated Teams (+3 more)
+  url: https://neoma-bs.com/programmes/phd-management/admissions
+  deadline_seen: 5 Feb
+- institution: Stockholm School of Economics
+  country: Sweden
+  programme: PhD in Market Transformation and Strategic Marketing
+  url: https://www.hhs.se/research/centers/market-studies/available-phd-positions-at-cms/
+  deadline_seen: Jan; exact day not specified on project page
+- institution: Open University Business School
+  country: United Kingdom
+  programme: Critical Minerals and Strategic Advantage in African Countries; Corporate Hushing and Consumer Responses; AI Governance and Compliance-Oriented
+    Innovation (+1 more)
+  url: https://business-school.open.ac.uk/research/research-degrees/phd-studentships
+  deadline_seen: 31 Jan
+- institution: KEDGE Business School
+  country: France
+  programme: Funded PhD – Marketing and New Consumption; Funded PhD – International Business
+  url: https://student.kedge.edu/programmes/phd-doctor-of-philosophy-in-business-administration/admission-funding
+  deadline_seen: 1 Feb
+- institution: University of Leeds
+  country: United Kingdom
+  programme: PhD Excellence Scholarship – International Business; PhD Excellence Scholarship – Marketing; PhD Excellence Scholarship – Management
+    and Organisations (+1 more)
+  url: https://phd.leeds.ac.uk/funding/487-leeds-university-business-school-phd-excellence-scholarships-2027-28
+  deadline_seen: 15 Mar
+- institution: University of Mannheim
+  country: Germany
+  programme: GESS PhD in Business – Management, Marketing and Information Systems
+  url: https://www.uni-mannheim.de/news/launch-your-research-career-in-fall-2026-apply-to-our-fully-funded-doctoral-programs-1/
+  deadline_seen: 15 Jan early; 31 Mar final
+- institution: Frankfurt School of Finance & Management
+  country: Germany
+  programme: Doctoral Programme in Management
+  url: https://www.frankfurt-school.de/en/study/doctoral/doctoral-management.html
+  deadline_seen: 15 Jan
+- institution: HEC Paris
+  country: France
+  programme: PhD – Strategy, Marketing and Information Systems
+  url: https://www.hec.edu/en/phd-program/admissions
+  deadline_seen: 4 Jan
+- institution: INSEAD
+  country: France
+  programme: PhD in Management – Entrepreneurship, Strategy, Marketing and Technology Management
+  url: https://www.insead.edu/phd/admissions-and-financing/admissions
+  deadline_seen: 4 Jan
+- institution: SKEMA Business School
+  country: France
+  programme: PhD in Management – Strategy, Innovation and Marketing
+  url: https://www.skema.edu/en/programmes/phd-management
+  deadline_seen: 15 Jan
+- institution: emlyon Business School
+  country: France
+  programme: PhD in Management
+  url: https://em-lyon.com/en/phd-program
+  deadline_seen: 31 Jan
+- institution: IESE Business School
+  country: Spain
+  programme: Fully Funded PhD in Management
+  url: https://www.iese.edu/phd-in-management/
+  deadline_seen: 20 Jan, first round
+- institution: ESADE Business School
+  country: Spain
+  programme: PhD in Management Sciences
+  url: https://www.esade.edu/research-programmes/en/programmes/phd-in-management-sciences/admissions
+  deadline_seen: 22 Jan
+- institution: Bocconi University
+  country: Italy
+  programme: PhD in Business Administration and Management – Management and Marketing curricula
+  url: https://www.unibocconi.it/en/programs/phd/admission-phd-programs/preparing-apply
+  deadline_seen: 18 Jan
+- institution: Nova School of Business and Economics
+  country: Portugal
+  programme: PhD in Management – Strategy and Entrepreneurship, Technology and Innovation, Marketing
+  url: https://www.novasbe.unl.pt/en/programs/apply/phds/admission?category=38
+  deadline_seen: 31 Jan
+- institution: Aalto University
+  country: Finland
+  programme: PhD – Entrepreneurship, Information Systems, International Business and Marketing
+  url: https://www.aalto.fi/en/study-options/aalto-doctoral-programme-in-business-economics-and-finance
+  deadline_seen: 5 Jan
+- institution: Hanken School of Economics
+  country: Finland
+  programme: PhD Programme in Business and Economics
+  url: https://www.hanken.fi/en/apply/application/phd-programme
+  deadline_seen: 8 Jan
+- institution: London Business School
+  country: United Kingdom
+  programme: PhD – Strategy and Entrepreneurship, Marketing and Management
+  url: https://www.london.edu/phd/how-to-apply
+  deadline_seen: 6 Jan
+- institution: Warwick Business School
+  country: United Kingdom
+  programme: Fully Funded MRes/PhD in Business and Management
+  url: https://www.wbs.ac.uk/courses/doctoral/mres-phd-business-management/
+  deadline_seen: 10 Jan
+- institution: University of Edinburgh
+  country: United Kingdom
+  programme: PhD in Management – Business School Scholarships
+  url: https://www.business-school.ed.ac.uk/phd/scholarships-funding
+  deadline_seen: 2 Feb
+- institution: University of Southampton
+  country: United Kingdom
+  programme: Business School PhD Studentships
+  url: https://cdn.southampton.ac.uk/study/postgraduate-research/projects/university-of-southampton-business-school-studentships
+  deadline_seen: 11 Jan
+- institution: Henley Business School, University of Reading
+  country: United Kingdom
+  programme: PhD in Entrepreneurship and Innovation
+  url: https://www.henley.ac.uk/study/phds/entrepreneurship-innovation-phd
+  deadline_seen: 21 Feb
+- institution: Henley Business School, University of Reading
+  country: United Kingdom
+  programme: PhD in Marketing
+  url: https://www.henley.ac.uk/study/phds/marketing-phd
+  deadline_seen: 21 Feb
+- institution: Lancaster University
+  country: United Kingdom
+  programme: PhD Studentships in Entrepreneurship and Strategy
+  url: https://www.lancaster.ac.uk/lums/phd/funding/entrepreneurship/
+  deadline_seen: 15 Mar
+- institution: Lancaster University
+  country: United Kingdom
+  programme: PhD Studentships in Marketing
+  url: https://www.lancaster.ac.uk/lums/phd/funding/marketing/
+  deadline_seen: 15 Mar
+- institution: University of St Andrews
+  country: United Kingdom
+  programme: Student-Led Fully Funded PhD Studentships in Management
+  url: https://www.st-andrews.ac.uk/business-school/prospective/pgr/phd-studentship/
+  deadline_seen: 20 Jan
+- institution: University of Sheffield
+  country: United Kingdom
+  programme: Management PhD – ESRC Studentship Route
+  url: https://sheffield.ac.uk/management/phd/phd-scholarships
+  deadline_seen: 4 Jan, admission deadline
+- institution: University of Exeter
+  country: United Kingdom
+  programme: Fully Funded Integrated PhD in Management
+  url: https://www.exeter.ac.uk/study/funding/award/?id=6036
+  deadline_seen: 22 Feb
+- institution: Northumbria University
+  country: United Kingdom
+  programme: PhD – Entrepreneurship, Place, Innovation and Creativity
+  url: https://www.northumbria.ac.uk/research/research-a-z/epic/new-phd-opportunities
+  deadline_seen: 21 Jan
+- institution: University of Plymouth
+  country: United Kingdom
+  programme: ESRC PhD – Management and Business Pathway
+  url: https://www.plymouth.ac.uk/study/research-degrees/postgraduate-research-studentships/management-and-business-pathway
+  deadline_seen: 12 Jan
+- institution: University of Galway
+  country: Ireland
+  programme: Research Ireland Empower PhD Scholarship
+  url: https://www.universityofgalway.ie/galwayphd/
+  deadline_seen: 8 Jan supervisor contact; 2 Feb submission
+- institution: Dublin City University
+  country: Ireland
+  programme: Empower PhD Scholarship – Business School
+  url: https://www.dcu.ie/empower-signup
+  deadline_seen: 4 Feb
+- institution: Trinity College Dublin
+  country: Ireland
+  programme: Business School Doctoral Programme and Scholarships
+  url: https://t4hosting.tcd.ie/business/programmes/the-doctoral-programme/apply-here/
+  deadline_seen: 31 Mar for funding consideration
+- institution: Universitat Oberta de Catalunya and partner universities
+  country: Spain
+  programme: Interuniversity PhD in Business Administration and Management – Predoctoral Grants
+  url: https://www.uoc.edu/en/research/doctoral-school/calls
+  deadline_seen: 31 Jan
+- institution: Bayes Business School
+  country: United Kingdom
+  programme: Management PhD Studentships – Management and Marketing
+  url: https://www.bayes.citystgeorges.ac.uk/study/phd/how-to-apply
+  deadline_seen: 29 Jan
+- institution: Universitat Pompeu Fabra
+  country: Spain
+  programme: PhD Track in Management Studies – Business and Behavioural Science
+  url: https://www.upf.edu/en/web/econ/incoming-students1
+  deadline_seen: 15 Jan
+- institution: Católica Lisbon School of Business & Economics
+  country: Portugal
+  programme: PhD in Business Administration
+  url: https://www.clsbe.lisboa.ucp.pt/phd-business-administration/phd-business-administration
+  deadline_seen: 31 Jan, reported
+- institution: IE Business School
+  country: Spain
+  programme: PhD in Management
+  url: https://www.ie.edu/business-school/programs/doctorates/phd-in-management/admissions-fees/
+  deadline_seen: 31 Jan, recurring deadline
+- institution: ESSEC Business School
+  country: France
+  programme: PhD – Digitalisation, Information Systems, Strategy and Marketing
+  url: https://essec.fr/en/program/program-phd/
+  deadline_seen: 15 Jan, reported

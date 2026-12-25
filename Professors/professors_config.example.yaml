@@ -1,0 +1,279 @@
+# Setup.bat creates professors_config.yaml for your own settings.
+openalex_api_key: ""
+contact_email: ""
+search_api:
+  provider: none
+  api_key: ""
+  max_queries_per_run: 200
+
+# Use find_topics.bat or expand_field.bat to look up OpenAlex IDs such as T12345.
+topics: []
+# Optional, written by expand_field.bat: a weight per topic (0 to 1) and its tier (core, adjacent,
+# subfield). Field papers count with their topic's weight in the Supervisor score; the floors and
+# targets below use plain counts. Without topic_weights every topic counts 1.
+# topic_weights:
+#   T10058: {weight: 1.0, tier: core}
+fit_terms: {}
+# Field expansion adds one fit theme per keyword: your keyword plus related keywords from OpenAlex's keyword
+# lists, which can be broad ("innovation", "social capital"). Those related terms count this much; your own
+# keyword keeps the theme's weight (2). Themes you write yourself are used as written.
+fit_related_weight: 1
+# true: CWTS core journals only (removes most predatory and local outlets). false: all journals
+# (history and similar fields need this). auto: decided per country, all journals when core journals
+# hold less than auto_core_min_share of the field's works there (with expanded topics: of the works in
+# the field's anchor topics, the core topics with the top weight). The "By country" sheet shows the choice.
+# 0.25 keeps management-type fields on core journals (35-65% in most of Europe) and history-type fields
+# on all journals (5-20%).
+core_journals_only: true
+auto_core_min_share: 0.25
+from_year: 2019
+# auto uses the current year.
+to_year: auto
+country_groups:
+  - name: Europe
+    countries: ["DE", "AT", "CH", "NL", "BE", "LU", "DK", "SE", "NO", "FI", "IS",
+                "GB", "IE", "FR", "IT", "ES", "PT", "PL", "CZ", "SK", "HU", "SI",
+                "HR", "EE", "LV", "LT", "RO", "BG", "GR", "CY", "MT", "LI", "RS",
+                "BA", "ME", "MK", "AL", "UA", "MD", "TR", "AD", "AM", "AZ", "GE",
+                "XK", "MC", "SM"]
+    # Rows per country on the main sheet, after sorting by Supervisor score. 0 = no limit.
+    max_per_country: 300
+
+# one_day (default): a full Europe run fits one day of the free OpenAlex allowance ($1 with a free key). It
+# leaves out authors with a single field paper in the lists (unless their profile lists a field topic),
+# author profiles with fewer than 5 works, the lists of topic batches that hold only adjacent or subfield
+# topics, and the papers of people outside each country's best max_per_country. The log says so.
+# full: reads everything; a big run then stops cleanly at the allowance and continues the next day.
+allowance_mode: one_day
+
+# The main sheet lists people with at least this Supervisor score (and at most max_per_country).
+min_supervisor_score: 50
+# The next band goes on the sheet "More candidates" (0 rows = no such sheet). Everyone else who passed
+# the floors is counted on "By country" as "Below the line" and listed in <workbook>_below_the_line.csv.
+more_candidates:
+  min_score: 35
+  max_per_country: 1000
+
+# Who is listed. Hard floors: a person below one of these is never listed.
+floor_field_works: 1
+floor_field_share: 0
+floor_h_index: 0
+# Targets: a person below one of these is still listed, but loses points of the Supervisor score
+# (target_penalty below) for each target missed.
+min_field_works: 3
+min_field_share: 0.15
+min_h_index: 6
+# A rank removes a person only when ORCID states it. An estimated rank in this list, such as
+# "Early career (est.)", lowers the Supervisor score instead (estimated_excluded_penalty). A first paper
+# 45 or more years ago gives the estimate "Likely emeritus (est.)", which counts as "Emeritus / retired".
+exclude_ranks: ["PhD candidate", "Early career (est.)", "Emeritus / retired"]
+
+# Supervisor score (0-100), the order of each country's list. Points per part (rescaled to 100; fit
+# is left out when no fit_terms are set), the values that earn full marks, and the penalties.
+# The defaults were tested on the benchmark: the share of a person's work in the field ranks senior
+# people better than paper counts, which favour prolific co-authors.
+supervisor_score:
+  weights: {field_works: 10, field_share: 50, fit: 10, rank: 20, h_index: 10, recent: 10}
+  field_works_full: 20          # weighted field papers in the window
+  field_share_full: 0.6         # share of the person's main OpenAlex topics that are field topics
+  # Expanded topics (topic_weights with tiers): every topic is used to find people, but in the score a
+  # topic counts weight ** topic_weight_power; adjacent and subfield topics count only adjacent_factor /
+  # subfield_factor of that, and only no_core_factor of it again for people without core-topic papers.
+  topic_weight_power: 4
+  adjacent_factor: 0.25
+  subfield_factor: 0.15
+  no_core_factor: 0.4
+  h_index_full: 30
+  recent_full: 6                # papers in the last three years
+  target_penalty: 5
+  estimated_excluded_penalty: 15
+
+# Where candidates come from (column "Found by").
+discovery:
+  # With an OpenAlex key every page of each author list is read. 0 = no limit.
+  max_pages_per_batch: 0
+  # Also take authors whose OpenAlex profile lists a field topic and whose last known institution is
+  # in the country. This finds people whose papers carry no affiliation. With expanded topics only the
+  # core topics are used here (a profile without a core topic scores low anyway).
+  author_profiles: true
+  author_profiles_min_works: 3
+  # Authors at each country's most active institutions (needs build_institution_db.bat with the same
+  # topics). auto = only when the country list could not be read in full (no key, or the page limit
+  # above); always; never.
+  institution_lists: auto
+  institutions_per_country: 20
+  # Authors in the country lists with fewer field papers than this are looked up only when their author
+  # profile was found. 2 roughly halves the cost of very large lists (broad fields, all journals).
+  lookup_min_field_works: 1
+
+# Papers (key paper, latest field paper, exact field-paper count, fit) and ORCID are read for this
+# many of each country's best-scored candidates. auto = the cap plus 20% plus 10 (300 without a cap).
+enrich_per_country: auto
+enrich:
+  orcid: true
+  # ORCID (free) for this many of each country's best-scored people; auto = everyone who can reach the
+  # main list or "More candidates" (papers are read for fewer: enrich_per_country)
+  orcid_per_country: auto
+  wikidata: true
+  key_papers: true
+  # Show the newest field paper. It comes from the same paper query, so it costs nothing extra.
+  latest_paper: true
+# Stop this run cleanly once it has spent this much on OpenAlex (US dollars). 0 = only the daily
+# budget. A stopped run continues from the cache when you start it again.
+max_run_cost_usd: 0
+# Mark people seen for the first time in "New since last run".
+track_new: true
+known_contacts_file: known_contacts.csv
+# Results (Excel files and the lists behind them) go to the Results folder at the project's top level.
+output_dir: '../Results/Professors'
+cache_dir: auto
+cache_days: 30
+
+# Coverage sheets in the workbook ("Universities", "Research institutes & hospitals", "Coverage", "Website only").
+# The targets (2 professors per university, 1 PI per institute or hospital) and what counts as confirmed are
+# the website step's settings under web_complement below.
+coverage:
+  # Active in your field (the institution gets a target): at least active_min_works works in your core topics
+  # there (institution database, counted by "Build institution list"), or active_share_of_country of all the
+  # country's core-topic works when that is more (so a big country needs more), or at least active_min_people
+  # people there on the finder's lists (active_people_from: lists = main list and More candidates; floors =
+  # everyone who passed the finder's floors).
+  active_min_works: 10
+  active_share_of_country: 0.002
+  active_min_people: 3
+  active_people_from: lists
+  # Organisations whose names match these patterns (lower case, accents removed) are left out: banks, ministries,
+  # UN bodies, funders. Never applied to universities. The institution database's own columns (supervision
+  # likely, doctorate) are read too. Leave the line out to keep the built-in list.
+  # exclude_names: ['\bbank\b', 'ministr', 'research council']
+  # Supervisor score points for a title confirmed on the institution's own website.
+  web_title_bonus: 5
+  # Merge the website step's results (Web_complement_*.json of the same field) into the workbook; results older
+  # than web_results_days are left out (0 = any age).
+  merge_web: true
+  web_results_days: 180
+  # strict: a website person is merged only with a professor title and a specific term of your field on their
+  # own line or unit; everyone else goes to the sheet "Website - to check" (not counted toward targets), and
+  # nobody moves to the main list on a website result alone (someone on More candidates moves up when their own
+  # institution's website confirms the title and the new score reaches it). all: every website person is merged.
+  web_merge: strict
+  # Institutions below target shown per country in your worklist at a time (most active first; Next 20).
+  worklist_size: 20
+  # What "Search institution websites" in the app reads: university, research institute, hospital.
+  search_categories: [university, research institute, hospital]
+
+# Institution search. After build_institution_db.bat has run, the app searches each country's most
+# active institutions in your topics. Without the database it reads ROR registry pages instead.
+institution_search:
+  # Without the database: registry pages per country (up to 20 organizations per page).
+  pages_per_country: 1
+  # Automatic searches per run with the optional Serper key, shared across countries.
+  max_queries: 12
+  # With the database: institutions searched per country, most field works first.
+  top_per_country: 20
+  # Countries in the database (ROR and OpenAlex; build_institution_db.bat).
+  database_countries: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
+                       "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK",
+                       "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH", "AL", "BA", "ME", "MK",
+                       "RS", "XK", "UA", "MD", "TR"]
+  # Organisation types always kept (ROR and OpenAlex use the same types).
+  database_types: [education, facility, government, nonprofit]
+  # Types kept only with research evidence (research), always (all) or never (none). Funders are never
+  # kept. healthcare = university hospitals, teaching hospitals and research clinics; company = research
+  # institutes run as a GmbH or gGmbH. Evidence: research words in a name, a university hospital name or a
+  # link to a university in ROR, membership of a research network, or the two thresholds below.
+  conditional_types: {healthcare: research, company: research, other: research, archive: research}
+  # ... or at least this many works in OpenAlex (all fields) ...
+  min_openalex_works: 100
+  # ... or at least this many works in your topics.
+  min_field_works: 3
+  # Second source: every institution OpenAlex lists per country, joined to ROR by ROR ID, else by website
+  # or exact name. Institutions only OpenAlex knows are added (source "OpenAlex").
+  openalex_institutions: true
+  # Categories that get a rank and are searched: university, research institute, hospital. The others get no
+  # coverage target: funder, government body, central bank or regulator, international organisation, other.
+  rank_categories: [university, research institute, hospital]
+  # Extra words for the category rules, added to the built-in ones (lower case, accents removed). Always on:
+  # research institute: "social innovation", "climate forum" (ZSI Vienna, Global Climate Forum). Example:
+  # category_words: {"central bank or regulator": ["kommunalbank"], "research institute": ["denkfabrik"]}
+  # Keys: research institute, funder, foundation, government body, central bank or regulator,
+  # international organisation, international research body.
+  category_words: {}
+  # ETER (European Tertiary Education Register) for "applied sciences" and "can award doctorate": an
+  # export you downloaded from https://www.eter-project.com (CSV or Excel), or its public API.
+  eter_file: ""
+  eter_download: true
+  # Lists to check the database against: Excel or CSV files with a name column (and optionally a
+  # homepage column). Names not found are added (source "list") when add_missing_from_lists is true.
+  # Example: check_lists: [{file: "my_list.xlsx", country: DE}]
+  check_lists: []
+  add_missing_from_lists: false
+  # Stop OpenAlex requests once one build has used this share of the free daily allowance.
+  max_share_of_daily_allowance: 0.4
+  # With an OpenAlex key: most result pages per country and topic batch (200 institutions each).
+  max_openalex_pages: 50
+
+# Web complement (find_on_websites.bat). Reads the websites of institutions where the finder's list is
+# short, to find professors and PIs that OpenAlex misses and to confirm titles. No search engine, robots.txt
+# respected, only name, title, unit, institution and page link are kept (never e-mails or phone numbers).
+web_complement:
+  # The finder output to complement: auto = the newest Professors_*.json in the output folder.
+  finder_output: auto
+  # Countries to read; empty = the countries in the finder output.
+  countries: []
+  # Targets, only for institutions active in your field: professors per university, PIs per institute or hospital.
+  university_target: 2
+  institute_target: 1
+  # Count "Likely professor (est.)" on the main list as confirmed too (normally only ORCID-stated ranks count).
+  count_estimated_ranks: false
+  # Web people at this confidence or higher count toward a target: high, medium or low.
+  count_confidence: medium
+  # Two searches: universities, then research institutes and hospitals (the institution database's category).
+  # Most field-active ones read per country in each (0 = all), and in the whole run (0 = no limit).
+  institutions_per_country: 40
+  institutes_per_country: 40
+  max_institutions: 0
+  # Pages read per institution (robots.txt and sitemaps not counted) and sitemap files read.
+  pages_per_institution: 15
+  sitemaps_per_institution: 3
+  # Pages you paste in the worklist: own pages read per pasted page for people listed there without a title
+  # (their title is in their page header).
+  profile_pages: 60
+  reread_done: false            # true: read again institutions an earlier run for the same field already read
+  # Pages per site branch (host + first folder) until that branch shows your field.
+  branch_pages: 5
+  # Above 0: read this many pages of institutions without field works, to find field terms on their site.
+  inactive_pages: 0
+  inactive_per_country: 20
+  # Seconds between requests to the same site (at least 2; a robots.txt crawl-delay wins) and sites read at once.
+  delay_seconds: 2
+  parallel_sites: 4
+  # Days a read page stays in the cache (e-mail addresses and phone numbers are removed before caching).
+  page_cache_days: 7
+  # Stop cleanly after this many minutes and write what was found.
+  max_minutes: 180
+  # Extra field terms in any language (your field's keywords and translations are used anyway), and a
+  # Field_<date>_<keywords>.json from field expansion when the settings hold no field profile.
+  field_terms: []
+  field_file: ""
+  # Match people the finder did not list to OpenAlex (author search) within this share of the free daily allowance.
+  openalex_match: true
+  max_openalex_share: 0.2
+
+# "Start from my CV" (app button) and "Closeness to you" (a 0-100 column in the workbook).
+# The CV is read on this PC only; personal data is removed at once. Only research terms are kept, under
+# closeness.terms (the app writes them when you choose "Use these keywords"; delete them to stop the column).
+cv:
+  interest_share: 0.6           # weight of the "what I want to research" text when a CV is given too
+  max_checks: 12                # research terms searched in OpenAlex (about $0.001 each)
+  min_keywords: 3
+  max_keywords: 8
+  broad_single: 0.10            # a one-word term needs this share of its works in one topic, else it is too broad
+closeness:
+  # words = word statistics (built in); model = the optional language model (Professors\get_language_model.bat);
+  # both = both scores and their mean. Without the model, words is used and the workbook says so.
+  engine: words
+  model_dir: auto               # auto: %USERPROFILE%\.scientific_scraper\models\multilingual-e5-small
+  model_pool: centroid
+  words_scale: auto             # auto: 0 = the list's median person, 100 = its closest 1%
+  model_scale: auto
